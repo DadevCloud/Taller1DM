@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Taller1DM.Views.vHome"
+             BackgroundColor="White"
+             Title="Registro">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#111111"/>
+        </Style>
+
+        <Style TargetType="Entry">
+            <Setter Property="HeightRequest" Value="36"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="TextColor" Value="#111111"/>
+            <Setter Property="PlaceholderColor" Value="#8A8A8A"/>
+        </Style>
+
+        <Style TargetType="Picker">
+            <Setter Property="HeightRequest" Value="36"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="TextColor" Value="#111111"/>
+            <Setter Property="TitleColor" Value="#9A9A9A"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="40,0,40,30"
+                             Spacing="22"
+                             MaximumWidthRequest="950"
+                             HorizontalOptions="Center">
+
+            <!-- Título -->
+            <VerticalStackLayout Spacing="2">
+                
+
+                <Label Text="Formulario de registro"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+
+                
+            </VerticalStackLayout>
+
+            <!-- Caja Datos Personales -->
+            <Grid>
+                <Border Stroke="#BFBFBF"
+                        StrokeThickness="1"
+                        Padding="55,35,55,25"
+                        Margin="0,10,0,0"
+                        BackgroundColor="White">
+
+                    <Grid RowSpacing="8" ColumnSpacing="40">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Identificación -->
+                        <Label Text="Identificación:"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Picker x:Name="TipoIdentificacionPicker"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                SelectedIndex="0">
+                            <Picker.Items>
+                                <x:String>CÉDULA</x:String>
+                                <x:String>PASAPORTE</x:String>
+                                <x:String>RUC</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Entry x:Name="NumeroIdentificacionEntry"
+                               Placeholder="Número"
+                               Keyboard="Numeric" />
+
+                        <!-- Apellidos -->
+                        <Label Text="Apellidos:"
+                               Grid.Row="1"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Entry x:Name="ApellidoPaternoEntry"
+                               Grid.Row="1"
+                               Grid.Column="1"
+                               Placeholder="Paterno"/>
+
+                        <Entry x:Name="ApellidoMaternoEntry"
+                               Grid.Row="1"
+                               Grid.Column="2"
+                               Placeholder="Materno"/>
+
+                        <!-- Nombres -->
+                        <Label Text="Nombres completos:"
+                               Grid.Row="2"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Entry x:Name="NombresEntry"
+                               Grid.Row="2"
+                               Grid.Column="1"
+                               Grid.ColumnSpan="2"
+                               />
+
+                        <!-- Teléfono -->
+                        <Label Text="Teléfono personal:"
+                               Grid.Row="3"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Entry x:Name="TelefonoEntry"
+                               Grid.Row="3"
+                               Grid.Column="1"
+                               Placeholder="________"
+                               Keyboard="Telephone"
+                               HorizontalTextAlignment="Center"
+                               />
+
+                        <!-- Correo -->
+                        <Label Text="Correo personal:"
+                               Grid.Row="4"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Entry x:Name="CorreoEntry"
+                               Grid.Row="4"
+                               Grid.Column="1"
+                               Grid.ColumnSpan="2"
+                               Keyboard="Email"/>
+
+                        <!-- Confirmar correo -->
+                        <Label Text="Confirmar correo:"
+                               Grid.Row="5"
+                               Grid.Column="0"
+                               VerticalOptions="Center"/>
+
+                        <Entry x:Name="ConfirmarCorreoEntry"
+                               Grid.Row="5"
+                               Grid.Column="1"
+                               Grid.ColumnSpan="2"
+                               Keyboard="Email"/>
+                    </Grid>
+                </Border>
+
+                <!-- Texto superior del borde -->
+                <Label Text="Datos Personales"
+                       BackgroundColor="White"
+                       TextColor="Green"
+                       FontSize="18"
+                       Padding="5,0"
+                       Margin="15,0,0,0"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Start"/>
+            </Grid>
+
+            <!-- Datos académicos -->
+            <Grid RowSpacing="8" ColumnSpacing="20" Padding="55,10,55,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Text="Carrera:"
+                       Grid.Row="0"
+                       Grid.Column="0"
+                       VerticalOptions="Center"/>
+
+                <Picker x:Name="CarreraPicker"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Title="Seleccione..."
+                        TextColor="#003B70"
+                        TitleColor="#003B70"
+                        HorizontalTextAlignment="Center">
+                    <Picker.Items>
+                        <x:String>Ingeniería en Sistemas</x:String>
+                        <x:String>Administración</x:String>
+                        <x:String>Contabilidad</x:String>
+                        <x:String>Derecho</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="Modalidad:"
+                       Grid.Row="1"
+                       Grid.Column="0"
+                       VerticalOptions="Center"/>
+
+                <Picker x:Name="ModalidadPicker"
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Title="Seleccione..."
+                        HorizontalTextAlignment="Center">
+                    <Picker.Items>
+                        <x:String>Presencial</x:String>
+                        <x:String>Semipresencial</x:String>
+                        <x:String>En línea</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="Campus:"
+                       Grid.Row="2"
+                       Grid.Column="0"
+                       VerticalOptions="Center"/>
+
+                <Picker x:Name="CampusPicker"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Title="Seleccione..."
+                        HorizontalTextAlignment="Center">
+                    <Picker.Items>
+                        <x:String>Campus Norte</x:String>
+                        <x:String>Campus Centro</x:String>
+                        <x:String>Campus Sur</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Grid>
+
+            <!-- Línea divisoria -->
+            <BoxView HeightRequest="1"
+                     BackgroundColor="Gray"
+                     Margin="25,10,25,0"/>
+
+            <!-- Botón -->
+            <Button Text="Enviar Inscripción"
+                    WidthRequest="440"
+                    HeightRequest="36"
+                    BackgroundColor="Gray"
+                    TextColor="#111111"
+                    BorderColor="#BFBFBF"
+                    BorderWidth="1"
+                    CornerRadius="0"
+                    HorizontalOptions="Center"
+                    />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
